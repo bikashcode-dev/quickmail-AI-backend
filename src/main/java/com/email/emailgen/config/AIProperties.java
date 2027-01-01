@@ -19,19 +19,21 @@ public class AIProperties {
     private Prompt prompt = new Prompt();
 
     @Min(1)
-    private int maxPromptLength = 12000;
+    private int maxPromptLength;
+
     @Getter
     @Setter
     public static class Retry {
         @Min(0)
-        private int maxAttempts = 2;
+        private int maxAttempts;
 
-        private Duration backoff = Duration.ofMillis(400);
+        private Duration backoff;
     }
+
     @Getter
     @Setter
     public static class Prompt {
         @NotBlank
-        private String defaultTone = "professional";
+        private String defaultTone;
     }
 }
