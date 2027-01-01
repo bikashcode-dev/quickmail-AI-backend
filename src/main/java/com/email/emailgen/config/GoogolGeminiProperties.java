@@ -20,5 +20,5 @@ public class GoogolGeminiProperties {
     @NotBlank
     private String generatePath;
 
-    private Duration timeout = Duration.ofSeconds(12);
+    private Duration timeout;
 }
