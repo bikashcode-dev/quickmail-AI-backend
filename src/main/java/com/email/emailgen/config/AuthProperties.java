@@ -24,7 +24,7 @@ public class AuthProperties {
     @Setter
     public static class Jwt {
         @NotBlank
-        private String secret = "change-this-jwt-secret-to-a-long-random-value";
+        private String secret = "change-this-jwt-secret";
 
         @Min(60000)
         private long expiration = 86400000;
@@ -41,7 +41,7 @@ public class AuthProperties {
         @NotBlank
         private String subject = "Your QuickMail OTP";
         @NotBlank
-        private String fromName = "QuickMail";
+        private String fromName = "QuickMail-AI";
 
         private boolean logOnly = false;
     }
