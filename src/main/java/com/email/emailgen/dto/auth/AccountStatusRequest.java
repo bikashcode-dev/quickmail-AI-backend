@@ -3,7 +3,7 @@ package com.email.emailgen.dto.auth;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
-
+// for email status cheack ;
 @Data
 public class AccountStatusRequest {
     @NotBlank(message = "Email is required")
