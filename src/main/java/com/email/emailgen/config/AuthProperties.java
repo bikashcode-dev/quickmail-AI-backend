@@ -9,7 +9,6 @@ import org.springframework.validation.annotation.Validated;
 
 import java.time.Duration;
 
-
 @Getter
 @Setter
 @Validated
@@ -24,25 +23,56 @@ public class AuthProperties {
     @Setter
     public static class Jwt {
         @NotBlank
-        private String secret = "change-this-jwt-secret";
+        private String secret;
 
         @Min(60000)
-        private long expiration = 86400000;
+        private long expiration;
     }
 
     @Getter
     @Setter
     public static class Otp {
-        private Duration expiry = Duration.ofMinutes(5);
+        private Duration expiry;
     }
 
     @Getter @Setter
     public static class Mail {
         @NotBlank
-        private String subject = "Your QuickMail OTP";
+        private String subject;
         @NotBlank
-        private String fromName = "QuickMail-AI";
+        private String fromName;
 
-        private boolean logOnly = false;
+        private boolean logOnly;
+        private SslFallback sslFallback = new SslFallback();
+    }
+
+    @Getter
+    @Setter
+    public static class SslFallback {
+        private boolean enabled;
+
+        @NotBlank
+        private String host;
+
+        @Min(1)
+        private int port;
+
+        @NotBlank
+        private String protocol;
+
+        private boolean auth;
+        private boolean sslEnabled;
+        private boolean starttlsEnabled;
+
+        @Min(1)
+        private int connectionTimeout;
+
+        @Min(1)
+        private int timeout;
+
+        @Min(1)
+        private int writeTimeout;
+
+        private boolean debug;
     }
 }
