@@ -21,5 +21,5 @@ public class GroqProperties {
     private String chatEndpoint;
     @NotBlank
     private String model;
-    private Duration timeout = Duration.ofSeconds(12);
+    private Duration timeout;
 }
